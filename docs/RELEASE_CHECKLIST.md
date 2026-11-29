@@ -7,7 +7,7 @@
 - [x] Replace the unverified cityscape with original procedural artwork approved for the public release.
 - [x] Complete the redacted publication candidate scan and verify ignore behavior.
 - [x] Confirm the active GitHub owner and name availability before creating the authorized public repository.
-- [ ] Verify the reviewed release commit, remote tree and hosted CI.
+- [x] Verify the initial release commit, remote tree and first hosted CI run.
 - [ ] Verify Vercel login and Hobby scope. Create a guest preview from the approved revision.
 - [ ] Verify unauthenticated HTTPS access, environment settings, live provider, scientific display, mobile UI and screenshots on the preview.
 - [ ] Obtain separate production approval and verify the public production URL.

@@ -8,7 +8,7 @@ Verify the authenticated GitHub account, destination owner, name and visibility.
 
 ## 2. Vercel preview
 
-Use the Vercel Next.js preset at the reviewed project root. Set Node.js 24.x, `npm ci` and `npm run build`. Use the default Next.js output. The app relies on dynamic Route Handlers for air-quality, planning, impact and optional account/provider endpoints. Keep the feature flags and environment the same for preview and production. [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+Use the Vercel Next.js preset at the reviewed project root. Set Node.js 24.x, `npm ci` and `npm run build`. Use the default Next.js output. The manifest accepts Node 22.13+ on the 22 line and Node 24. Vercel resolves the newest supported matching major, so the manifest excludes Node 26 and the deployed build should report Node 24. [Vercel Node.js version resolution](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) The app relies on dynamic Route Handlers for air-quality, planning, impact and optional account/provider endpoints. Keep the feature flags and environment the same for preview and production. [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
 
 Use the exact approved commit for the preview. Verify Vercel login, the target scope, the project name and Hobby status before creating or linking a project. To preserve the preview-first release boundary, use a CLI-linked project or verify automatic production deployment settings before connecting a Git integration. The first CLI deployment uses the preview target. Only use an authenticated, approved project.
 
