@@ -1,0 +1,40 @@
+.planner { display: grid; gap: 1rem; max-width: 70rem; }
+.plan-form, .plan-buttons, .plan-action-title { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.plan-form { justify-content: space-between; align-items: end; }
+.plan-form label, .air-preview label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
+.plan-form label input, .air-preview select {
+  border: 1px solid #a2b0a4; border-radius: .5rem; padding: .5rem; min-height: 44px; background: #fff;
+}
+.plan-buttons button, .planner .button-link, .plan-reset button { min-height: 44px; }
+.plan-buttons p { margin: 0; }
+.plan-note, .plan-time small { font-size: .85rem; }
+.plan-reset { display: grid; gap: .5rem; justify-items: start; }
+.plan-inline-warning {
+  background: #fbf1dd; color: #593c13; border: 1px solid #dfc998; border-radius: .65rem; padding: .75rem;
+}
+.plan-inline-warning p, .plan-timeline p { margin: .35rem 0 0; }
+.plan-timeline, .plan-preview { padding: 0; list-style: none; margin: 0; }
+.plan-timeline > li {
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .8rem; position: relative;
+  padding-block: .45rem;
+}
+.plan-time { border-inline-end: 2px solid #c5d3c6; text-align: end; padding: .75rem .7rem 0 0; font-weight: 700; }
+.plan-time small { display: block; font-weight: 500; line-height: 1.2; }
+.plan-activity { border: 1px solid #ccd7cc; border-radius: .75rem; padding: clamp(.75rem, 3vw, 1.15rem); overflow-wrap: anywhere; }
+.plan-activity header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.plan-activity h3 { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 "Instrument Serif", Georgia, serif; margin: 0; }
+.plan-preserved { font-weight: 600; font-size: .85rem; }
+.plan-recommendation { background: #eef3eb; border: 1px solid #c9d7cb; border-radius: .65rem; margin-top: .7rem; padding: .75rem; }
+.plan-action-title h4 { flex: 1 1 14rem; margin: 0; font-weight: 650; }
+.plan-recommendation details { margin: .5rem 0; }
+.plan-recommendation summary, .planner .panel summary, .air-preview summary { cursor: pointer; min-height: 44px; padding-block: .6rem; }
+.plan-explanation { display: grid; gap: .5rem; }
+.plan-explanation dt { font-weight: 650; }
+.plan-explanation dd { margin: 0; }
+.plan-explanation a { text-decoration: underline; text-underline-offset: .2em; }
+.plan-preview { display: grid; gap: .3rem; }
+.air-preview { font-size: .85rem; }
+@media (max-width: 580px) {
+  .plan-timeline > li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .plan-time { text-align: start; display: flex; align-items: baseline; gap: .5rem; border-inline-end: 0; padding: 0; }
+}

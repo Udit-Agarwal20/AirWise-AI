@@ -1,0 +1,7 @@
+# Assistant privacy
+
+Gemini’s terms require adult users and prohibit API clients directed towards or likely to be used by minors. The AirWise public audience includes families and students. Public deployment stays rule-based. A separate authorized loopback-only adult synthetic demo is the only external integration path. No checkbox establishes public eligibility.
+
+The public conversation holds at most 12 exchanges in memory. It resets when authorized context changes, on explicit clearing, profile deletion, sign-out, switching accounts or reload. In-flight demo requests abort on context cleanup. Assistant history, raw prompts, answers and token values are not logged or saved in browser storage. Existing profile storage stays independent from conversation state.
+
+The vendor receives a selected preset intent, a synthetic context ID, approved public card titles and text, and constraints needed for closed selection. Names, account IDs, email, location details, profile or routine descriptions, tokens, medical details and free-text chat content never enter vendor content. The Google API key is supplied server-to-server through the SDK rather than included in prompt text. Under the unpaid terms, Google can use submitted content and responses to improve its products, and human review may occur. The app makes no zero-retention claim. [Gemini API terms](https://ai.google.dev/gemini-api/terms)

@@ -1,0 +1,16 @@
+# Emission factor catalogue
+
+`in-road-2015-v1` contains four Indian operational road-transport references reviewed on 29 November 2026. The source is *India Specific Road Transport Emission Factors*, India GHG Program, 2015, v1.0. Its exact values are preserved as **CO₂**. The original report is all rights reserved and contains a reproduction restriction. AirWise links to the source and records only the four selected numerical facts, descriptive identifiers and independently written provenance. The PDF, tables, graphics and text are absent from the distributed app. This reference set has no blanket open-redistribution grant. [India GHG Program release resources](https://indiaghgp.org/node/218) · [Road factors background](https://indiaghgp.org/node/234) · [Original technical paper, partner-hosted](https://shaktifoundation.in/wp-content/uploads/2022/04/WRI-2015-India-Specific-Road-Transport-Emission-Factors.pdf)
+
+| ID suffix | Original value and unit | Exact locator |
+| --- | --- | --- |
+| `petrol-hatchback-1000` | 0.127 kg CO₂ per vehicle-km | §5.3.1, printed p. 28, row 4, uplift column |
+| `diesel-sedan-2000` | 0.160 kg CO₂ per vehicle-km | §5.3.1, printed p. 29, row 27, uplift column |
+| `petrol-scooter-110` | 0.0368 kg CO₂ per vehicle-km | §5.1.1, printed p. 24, row 1, 10% uplift column |
+| `intracity-diesel-bus` | 0.015161 kg CO₂ per passenger-km | §5.4–5.4.1, printed pp. 29–30, intracity bus summary |
+
+These are historical, India-specific category assumptions. The car values include the study’s published 8% road-use adjustment and the scooter includes the study’s published 10% adjustment. No single reference-data year is identified for each factor. Vehicle factors do not include occupancy. Intracity bus uses reported State Road Transport Undertaking activity with occupancy embedded through passenger-kilometres. It excludes BRT and intercity operations. A catalogue choice is never a current vehicle or route measurement.
+
+The engine requires an explicitly selected matching class, fuel and mode. Unsupported classes, electric vehicles, electric and intercity buses, BRT, hybrid or mixed trips and rail are unavailable. The India GHG Program rail paper is separately scoped and no compatible urban rail row was established for this implementation. WRI India’s broader sector modeling does not supply a similarly scoped current personal factor replacement. [Rail methodology page](https://indiaghgp.org/india-specific-rail-transport-emission-factors) · [WRI India modeling](https://wri-india.org/research/pathways-decarbonize-indias-transport-sector-scenario-analysis-using-energy-policy)
+
+The newest UK release located is DESNZ 2026, published on 11 June 2026 with a July flat-file correction. It describes UK activities and its methodology is under OGL v3 except where otherwise stated. Geography, operating data and gas scope make UK values unsuitable as silent India defaults. No UK factor ships in this release. [UK catalogue](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026) · [DESNZ methodology, p. 2 and ch. 5](https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf)

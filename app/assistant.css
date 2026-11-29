@@ -1,0 +1,48 @@
+.assistant-workspace { max-width: 65rem; }
+.assistant-composer { display: grid; gap: .8rem; }
+.assistant-turns, .assistant-steps { margin: 0; padding: 0; }
+.assistant-turns { display: grid; gap: 1rem; list-style: none; }
+.assistant-steps { display: grid; gap: .6rem; padding-inline-start: 1.25rem; }
+.assistant-question { background: #e3ebe0; padding: .65rem .8rem; margin: 0 0 .55rem; border-radius: .6rem; overflow-wrap: anywhere; font-weight: 600; }
+.assistant-answer { display: grid; gap: .6rem; min-width: 0; border: 1px solid #cedad0; background: #fffefa;
+  padding: clamp(.75rem, 2vw, 1.1rem); border-radius: .65rem; overflow-wrap: anywhere; }
+.assistant-answer h3 { font: 400 clamp(1.3rem, 2.6vw, 1.75rem)/1.1 "Instrument Serif", Georgia, serif; margin: 0; }
+.assistant-answer p { margin: .2rem 0 0; white-space: normal; }
+.assistant-inline { display: grid; gap: .5rem; justify-items: start; margin-block: .4rem; min-width: 0; }
+.assistant-inline .assistant-answer { justify-self: stretch; }
+.assistant-brief { margin: 1rem 0; }
+
+.assistant-context { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+.assistant-context p { flex-basis: 100%; margin: 0; color: var(--muted-foreground); font-size: .85rem; }
+.assistant-conversation { display: grid; gap: 1.15rem; min-width: 0; }
+.assistant-welcome { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.assistant-intro { background: var(--shell); border-bottom: 1px solid var(--border); padding: clamp(1.15rem, 3vw, 2rem); }
+.assistant-intro svg { color: var(--success); }
+.assistant-intro h2 { font: 400 clamp(2rem, 4vw, 3.2rem)/1.06 "Instrument Serif", Georgia, serif; margin: .55rem 0 .35rem; }
+.assistant-intro p { margin: 0; color: var(--muted-foreground); }
+.assistant-suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding: clamp(.75rem, 2.5vw, 1.25rem); }
+.assistant-suggestion { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .65rem; margin: 0;
+  min-height: 54px; padding: .65rem; text-align: start; color: var(--foreground); border: 1px solid var(--border);
+  border-radius: .55rem; background: var(--background); cursor: pointer; }
+.assistant-suggestion:hover { background: var(--accent); border-color: var(--ring); }
+.assistant-suggestion svg { margin-top: .15rem; color: var(--success); }
+.assistant-suggestion small { display: block; color: var(--muted-foreground); }
+.assistant-primary-composer { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: clamp(.8rem, 2.5vw, 1.2rem); }
+.assistant-primary-composer > label { font-weight: 650; }
+.assistant-entry { display: flex; flex-wrap: wrap; gap: .5rem; }
+.assistant-entry input { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--background); }
+.assistant-entry button { gap: .35rem; justify-content: center; }
+.assistant-entry button:disabled { opacity: .55; cursor: default; }
+.assistant-composer-actions { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: start; justify-content: space-between; }
+.assistant-topic-picker { min-width: min(16rem, 100%); }
+.assistant-topic-picker summary { align-content: center; min-height: 44px; width: fit-content; color: var(--success); cursor: pointer; }
+.assistant-topic-picker label { margin-top: .45rem; }
+.assistant-question { width: fit-content; max-width: min(90%, 34rem); margin-inline-start: auto; padding: .65rem .9rem; }
+.assistant-question span { display: block; font-size: .72rem; color: var(--muted-foreground); }
+.assistant-turns > li { scroll-margin-block: .75rem; }
+.assistant-developer { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+@media (max-width: 560px) {
+  .assistant-suggestions { grid-template-columns: minmax(0, 1fr); }
+  .assistant-entry input { font-size: 1rem; }
+  .assistant-entry button { flex-grow: 1; }
+}

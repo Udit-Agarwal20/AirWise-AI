@@ -1,0 +1,37 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "airwise-ai-phase3",
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"]
+  },
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": false }
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:3000",
+    "additional_redirect_urls": [
+      "http://127.0.0.1:3000/auth/callback",
+      "http://localhost:3000/auth/callback",
+      "http://127.0.0.1:3193/auth/callback"
+    ],
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "template": {
+        "confirmation": { "subject": "Confirm your AirWise AI email", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Reset your AirWise AI password", "content_path": "./supabase/templates/recovery.html" }
+      }
+    }
+  }
+}

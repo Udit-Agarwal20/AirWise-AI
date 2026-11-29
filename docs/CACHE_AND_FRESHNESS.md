@@ -1,0 +1,9 @@
+# Cache and freshness
+
+The in-process cache stores validated public snapshots with a 30-minute TTL. Set `AIR_QUALITY_CACHE_TTL_SECONDS` to an integer from 60 to 3600 for local tuning. The key carries provider, domain, modeled kind, adapter/contract version, horizon and city. LRU maps are capped at 24 entries, and one in-flight request is shared per city. The 17-city allowlist bounds concurrent distinct keys.
+
+TTL determines whether to re-query. It does not decide scientific freshness. A current reading is current when its valid time, or observation time for a station, and fetch age are within two hours. A future current time or a missing current value produces an unknown current state if a future forecast is usable. A failed refresh may return the prior snapshot as stale with a typed refresh error. Reads suppress current values older than 12 hours, and discard the entire snapshot after 12 hours since retrieval. With issuance metadata, future or more-than-12-hour-old runs are excluded. Open-Meteo does not expose a run timestamp in these responses, so the interface discloses the unknown issuance time and the contract marks the data ineligible for safety-critical timing.
+
+Forecasts contain future points as of assessment, independently of the current reading. Empty or partial coverage remains distinct from stale or unavailable data. Visible clients recheck the cache near expiry. Manual refresh uses the same cache policy.
+
+Failed refreshes cool down for 60 seconds by default. Provider Retry-After is honored across cities in the same process. On upstream 429 the app does not retry immediately. In-flight cache entries, last-known values and throttles are local to one instance and disappear on restart. A serverless deployment needs a shared cache and quota policy if cross-instance request volume warrants it. The API sets no-store on responses so an external cache cannot extend the display lifetime silently.

@@ -1,0 +1,7 @@
+# Impact architecture
+
+Impact runs deterministic calculations in the workspace tab using the same validated catalogues and profile boundaries as the rest of AirWise. The emissions and outdoor proxy engines are independent of React, Next.js, Supabase and the browser. The two result contracts are separate.
+
+The workspace receives the validated Phase 6 comparison after its profile revision and eligibility are checked. It prefills the baseline mode, one-way distance and frequency, alternative mode and any supplied carpool occupancy. Alternative distance, journey type, matching factor and unspecified occupancy remain blank. The editor compares only what the user enters. If a profile edit or eligibility change invalidates the handoff, it clears the old result and explains the reset. Changing the chosen modes creates a standalone what-if within the tab and leaves the original comparison unchanged. Dashboard shows only the current emissions scenario. The planner links commute activities to Impact and applies no schedule changes.
+
+The original architecture specifies `POST /api/impact`. The 8 KiB same-origin, no-store wrapper accepts anonymous standalone inputs, selects approved factors in the same engine and looks up existing normalized public weather only on explicit regional requests. It accepts no private profile, owner assertions, or client-supplied weather. Browser scenarios do not call this API or persist locally. No database, dependencies or new external services were added.

@@ -1,0 +1,35 @@
+.intel-stack { display: grid; gap: 1rem; max-width: 70rem; }
+.intel-columns, .intel-cards, .intel-input-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.intel-input-grid { gap: .75rem 1rem; }
+.intel-input-grid legend { margin-bottom: .65rem; font-weight: 650; }
+.intel-field { display: grid; align-content: start; gap: .35rem; min-width: 0; font-weight: 600; }
+.intel-field select, .intel-field input { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #a2b0a4;
+  border-radius: .5rem; padding: .5rem; background: #fff; color: #213a30; font-weight: 450; }
+.intel-inline { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .8rem; }
+.intel-action { display: grid; align-content: start; gap: .6rem; min-width: 0; background: #eef3eb;
+  border: 1px solid #c9d7cb; padding: clamp(.8rem, 2vw, 1.15rem); border-radius: .7rem; }
+.intel-action p, .intel-urgent p, .intel-comparison p { margin: 0; }
+.intel-action h3, .intel-comparison h3, .intel-urgent h3 { font: 400 clamp(1.4rem, 3vw, 1.95rem)/1.1 "Instrument Serif", Georgia, serif; margin: 0; }
+.intel-kicker { color: #38574b; font-weight: 650; font-size: .76rem; }
+.intel-note { font-size: .85rem; }
+.intel-stack button, .intel-stack summary { min-height: 44px; }
+.intel-stack summary { padding-block: .6rem; cursor: pointer; font-weight: 600; }
+.intel-stack .intel-inline .outline-button { max-width: 100%; }
+.intel-library { border-top: 1px solid #c9d7cb; padding-top: .25rem; }
+.intel-library .intel-cards { padding-bottom: .6rem; }
+.intel-evidence { margin-block: .35rem; padding-inline-start: 1.3em; }
+.intel-evidence a, .intel-urgent a { text-decoration: underline; text-underline-offset: .2em; }
+.intel-urgent { display: grid; gap: .6rem; background: #fbf1dd; color: #593c13; border: 1px solid #dfc998;
+  border-radius: .65rem; padding: .75rem; }
+.intel-comparison { display: grid; gap: .75rem; }
+.intel-comparison table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.intel-comparison th:first-child { width: 29%; }
+.intel-comparison th, .intel-comparison td { text-align: start; overflow-wrap: anywhere; vertical-align: top; padding: .65rem;
+  border-bottom: 1px solid #c9d7cb; }
+.intel-comparison thead { background: #eef3eb; }
+.intel-comparison .button-link { justify-self: start; }
+.intel-occupancy { max-width: 19rem; }
+.plan-related { margin-top: .6rem; }
+@media (max-width: 680px) {
+  .intel-columns, .intel-cards, .intel-input-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,9 @@
+# Indoor intelligence
+
+`lib/indoor/engine.ts` validates the saved household and budget plus an independently validated optional assessment. The assessment distinguishes yes, no, unknown, not applicable and prefer not to answer. It captures source flags, outdoor-vented kitchen exhaust, purchase feasibility, and optional purifier type and maintenance. An explicit danger flag is separate. None of these additional answers is part of onboarding, account storage, or a network payload.
+
+The engine ranks reviewed actions by source relevance and the published hierarchy. It chooses confirmed sources before general ventilation, existing filtration, maintenance and equipment options. The first four actions remain visible and the rest are available in an expandable list. An allowlisted ID resolves all text, links, equipment, priority, and explanatory requirements through the current catalogue. Runtime output validation independently rejects wrong IDs, duplicate actions, incompatible inputs and extra fields.
+
+Cooking distinguishes gas, electric, and solid or mixed methods. Confirmed outdoor exhaust enables a separate source-exhaust action. Limited or unknown ventilation leaves general guidance conditional. Mechanical filtration has independent availability, type and maintenance checks. Free-only and unknown budgets use the existing or free-reporting branches. Low-cost options require a compatible budget. Equipment requires both explicit willingness and a moderate or flexible budget.
+
+Assessment answers are tab-local. Guest checklist storage records only versioned catalogue IDs and explicit states. Account and guest-without-profile checklists use the current tab. No improvement is inferred from a completion. Both dashboard and Indoor show the applicable counts. See [Indoor safety](INDOOR_SAFETY.md) and [catalogue](INDOOR_GUIDANCE_CATALOGUE.md).

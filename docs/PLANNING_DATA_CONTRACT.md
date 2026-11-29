@@ -1,0 +1,9 @@
+# Planning data contract
+
+`POST /api/plan` accepts same-origin JSON up to 64 KiB. A guest sends scope, city ID, local date, saved revision and the planning profile projection. An account request sends scope, city ID, local date and revision, and the server loads its own verified account profile. The account assertion must match the verified user. Client-supplied measurements, forecast, evidence flags, rules and source URLs are rejected. Planning dates are within 31 days of the current profile-local date.
+
+The output includes schema and rules version, plan ID, scoped input fingerprint, profile revision, catalogue city, profile time zone, selected and generation local dates, generation timestamp, environmental summary, immutable activity occurrences and suggested actions. Each action points to an allowed catalogue rule ID, its occurrence, and status. The catalogue supplies the title, rationale, feasibility, cost, limitation and source. Counts and explanatory warnings are derived from the validated activities and environmental reason.
+
+Environmental fields include planning mode, reason, provenance type and source identity, freshness, completeness, valid/retrieved/issued timestamps, validated AQI when applicable and timing eligibility. Current severity is displayed for usable same-date AQI. Future-date planning uses general guidance. Historical dates can show the original timeline but have no new action candidates after activities elapse.
+
+A plan and its action state are private. A stable action ID consists of the routine ID, occurrence date and rule ID. The fingerprint is a local change detector over normalized planning inputs, revision, version, occurrence phase and material environmental evidence. It is not used to authenticate a caller. API errors return a typed code, readable message and retry disposition.
