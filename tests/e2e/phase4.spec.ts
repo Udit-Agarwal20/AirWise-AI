@@ -66,7 +66,13 @@ test("loads a keyboard-selected preview, plots concentrations, switches cities a
   await expect(page.getByText("22.4", { exact: true })).toBeVisible();
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const layout = await page.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      overflow: Array.from(document.querySelectorAll<HTMLElement>("main *"))
+        .filter((element) => element.getBoundingClientRect().right > innerWidth && element instanceof HTMLElement)
+        .map((element) => element.className).filter(Boolean).slice(0, 8),
+    }));
+    expect(layout.width, `Overflowing elements: ${layout.overflow.join(", ")}`).toBeLessThanOrEqual(width);
     if (width === 390) await checkAxe(page);
   }
   stage = "stale";

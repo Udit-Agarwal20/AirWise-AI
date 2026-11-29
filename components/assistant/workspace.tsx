@@ -2,6 +2,8 @@
 
 import { ArrowDownRight, ArrowUp, CalendarDays, ChartNoAxesColumnIncreasing, House, Route, ShieldCheck, Wind } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AtmosphericFlow } from "@/components/design-system/atmospheric-flow";
+import { AnswerEntry } from "@/components/design-system/motion";
 import { useProfile } from "@/components/profile/profile-provider";
 import { Panel, Status } from "@/components/page-elements";
 import { buildContext } from "@/lib/ai/context";
@@ -125,14 +127,15 @@ export function AssistantWorkspace({ demoAvailable }: { demoAvailable: boolean }
       {count ? <>
         <h2 id="assistant-conversation" className="sr-only">Conversation</h2>
         <ol className="assistant-turns" aria-label="Conversation messages">
-          {assistant.turns.map((turn, index) => <li key={turn.id} ref={index === count - 1 ? latest : undefined} tabIndex={-1}>
+          {assistant.turns.map((turn, index) => <AnswerEntry key={turn.id} ref={index === count - 1 ? latest : undefined} tabIndex={-1}>
             <p className="assistant-question"><span>You</span>{turn.question}</p>
             <AnswerView answer={turn.answer} />
-          </li>)}
+          </AnswerEntry>)}
         </ol>
       </> : <div className="assistant-welcome">
         <div className="assistant-intro">
-          <Wind size={26} aria-hidden="true" />
+          <AtmosphericFlow />
+          <span className="assistant-orbit"><Wind size={23} aria-hidden="true" /></span>
           <h2 id="assistant-conversation">What would you like to understand?</h2>
           <p>Explore the evidence behind your air readings, routine and travel choices.</p>
         </div>

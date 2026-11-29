@@ -69,6 +69,7 @@ function ScenarioSide({ side, label }: { side: "baseline" | "alternative"; label
 function Editor() {
   const { draft, update, calculate } = useImpact();
   const annual = draft.period === "month" || draft.period === "year";
+  const share = numericInput(draft.replacement);
   return <Panel title="Scenario editor" description="Edit assumptions without changing your saved profile or routine." icon={SlidersHorizontal}>
     <form className="impact-editor" noValidate onSubmit={(event) => { event.preventDefault(); calculate(); }}>
       <div className="impact-sides">
@@ -93,6 +94,11 @@ function Editor() {
         {annual && <NumberField label="Active commute weeks per year" value={draft.activeWeeks} max={52} step="1"
           change={(activeWeeks) => update({ activeWeeks })} />}
       </fieldset>
+      <label className="impact-replacement">Adjust replacement share
+        <input type="range" min={0} max={100} step="any" value={share ?? 0}
+          aria-valuetext={share === undefined || share < 0 || share > 100 ? "Enter a valid replacement percentage" : `${share}% of journeys replaced`}
+          onChange={(event) => update({ replacement: event.currentTarget.value })} />
+      </label>
       <button type="submit" className="button-link">Calculate emissions</button>
     </form>
   </Panel>;
@@ -226,8 +232,8 @@ export function ImpactWorkspace() {
       <p className="intel-note">Saved values prefill the baseline and frequency where known. Add the alternative distance, vehicle details and any other missing inputs yourself.</p>
       <div className="intel-inline"><ActionLink href="/alternatives">View sustainable choices</ActionLink><a className="text-link" href="#impact-results">Jump to results</a></div>
     </Panel>
-    <Editor />
-    <Results />
+    <div className="impact-lab"><Editor />
+    <Results /></div>
     <Exposure />
   </div>;
 }

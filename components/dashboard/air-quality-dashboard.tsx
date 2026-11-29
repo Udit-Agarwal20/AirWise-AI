@@ -12,6 +12,15 @@ import { AirOverview } from "./air-overview";
 import { ForecastChart } from "./forecast-chart";
 import { useAirLocation } from "./air-location";
 
+const pollutantExplanations = {
+  pm2_5: "Particles 2.5 micrometres or smaller. This is an outdoor concentration, not personal exposure.",
+  pm10: "Particles 10 micrometres or smaller, including the PM2.5 size range.",
+  nitrogen_dioxide: "A gas from combustion sources, including vehicle exhaust.",
+  sulphur_dioxide: "A gas released when fuels containing sulfur are burned.",
+  carbon_monoxide: "Outdoor model output. It does not detect an indoor carbon monoxide emergency.",
+  ozone: "Ground-level ozone can form through reactions involving sunlight and other pollutants.",
+};
+
 const pollutantDescriptions = {
   pm2_5: "Fine airborne particles", pm10: "Coarser airborne particles",
   nitrogen_dioxide: "NO₂", sulphur_dioxide: "SO₂", carbon_monoxide: "CO", ozone: "O₃",
@@ -30,7 +39,9 @@ function Pollutants({ context }: { context: EnvironmentalContext }) {
           return <div className="air-pollutant" key={id}>
             <dt>{pollutantLabels[id]} <small>{pollutantDescriptions[id]}</small></dt>
             <dd>{data?.value == null ? <span className="air-no-value">Unavailable</span>
-              : <><strong>{new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(data.value)}</strong> <span>{data.unit}</span></>}</dd>
+              : <><strong>{new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(data.value)}</strong> <span>{data.unit}</span></>}
+              <details><summary aria-label={`About ${pollutantLabels[id]}`}>About</summary><p>{pollutantExplanations[id]}</p></details>
+            </dd>
           </div>;
         })}
       </dl>
@@ -71,7 +82,9 @@ export function AirQualityDashboard({ dailyBrief }: { dailyBrief?: ReactNode }) 
           </button>}
         </div>
       </div>
+      <div className="air-lead">
       <AirOverview city={city} state={state} />
+      <div className="air-intelligence">
       {state.status === "loading" && <p className="air-message" role="status">Loading outdoor air quality for {city?.name}…</p>}
       {state.status === "error" && <div className="air-message air-warning" role="alert">
         <p>{airErrors[state.code].message}</p>
@@ -85,8 +98,12 @@ export function AirQualityDashboard({ dailyBrief }: { dailyBrief?: ReactNode }) 
       </p>}
       {data?.quality.completeness === "partial" && <p role="status" className="air-message">Some readings or forecast hours are unavailable.</p>}
       {dailyBrief}
-      {data && <Pollutants context={data} />}
-      <ForecastChart key={city?.id ?? "idle"} context={data} loading={state.status === "loading"} />
+      </div>
+      </div>
+      <div className="air-analysis" data-has-pollutants={!!data}>
+        <ForecastChart key={city?.id ?? "idle"} context={data} loading={state.status === "loading"} />
+        {data && <Pollutants context={data} />}
+      </div>
       {data && <div className="air-provenance">
         <p><strong>Data and attribution</strong> <a href={data.source.documentation}>{data.source.name}</a> with{" "}
           <a href={data.source.originalSourceUrl}>{data.source.originalSource}</a>{data.source.kind === "modeled" ? ", produced by ECMWF." : "."}</p>

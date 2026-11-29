@@ -3,6 +3,8 @@ import type { City } from "@/data/cities";
 import type { AirState } from "@/hooks/use-air-quality";
 import { localTime } from "@/lib/air-quality/freshness";
 import { aqiLabels } from "@/lib/air-quality/standards";
+import { AtmosphericFlow } from "@/components/design-system/atmospheric-flow";
+import { AqiInstrument } from "./aqi-instrument";
 import { Status } from "@/components/page-elements";
 
 export function AirOverview({ city, state }: { city?: City; state: AirState }) {
@@ -21,18 +23,14 @@ export function AirOverview({ city, state }: { city?: City; state: AirState }) {
   return (
     <section className="air-overview" aria-labelledby="air-heading">
       <div className="air-content">
-        <div className="air-art" aria-hidden="true" />
+        <AtmosphericFlow />
         <div className="air-copy">
           <div className="air-meta">
             <span className="eyebrow"><Activity size={15} aria-hidden="true" />Outdoor conditions</span>
             <Status tone={stale || !data ? "warning" : "neutral"}>{label}</Status>
           </div>
           <h2 id="air-heading" className={aqi ? "air-measurement-heading" : undefined}>{stale && current ? "Last available air quality" : heading}</h2>
-          {aqi && <div className="air-aqi">
-            <strong>{aqi.value}</strong>
-            <div><span className="air-aqi-standard">{aqiLabels[aqi.standard]} · {kind}</span>
-              <p>{aqi.category ?? "Category unavailable"}</p></div>
-          </div>}
+          {aqi && <AqiInstrument aqi={aqi} kind={kind} />}
           {!aqi && <p>{state.status === "idle" ? "Preview outdoor conditions in any supported city."
             : state.status === "loading" ? "Checking outdoor conditions for the selected city."
               : data ? "The current index is unavailable for this response." : "Air quality information is temporarily unavailable."}</p>}

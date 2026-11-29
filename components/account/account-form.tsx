@@ -6,6 +6,8 @@ import { ShieldCheck } from "lucide-react";
 import { AccountFormFields } from "./account-form-fields";
 import { submitAccount } from "@/lib/account/browser";
 import { confirmationSchema, credentialSchemas, type AuthScreen } from "@/lib/account/contracts";
+import { InteractionMotion } from "@/components/design-system/motion";
+import { AtmosphericFlow } from "@/components/design-system/atmospheric-flow";
 import { ActionLink, PageHeader, Panel } from "@/components/page-elements";
 import { fieldErrors, type FieldErrors } from "@/components/profile/fields";
 import { useProfile } from "@/components/profile/profile-provider";
@@ -77,7 +79,7 @@ export function AccountForm({ screen, configured, invalidLink }: { screen: AuthS
   }
 
   return (
-    <div className="account-page">
+    <InteractionMotion><div className="account-page"><div className="account-form-pane">
       <PageHeader title={title} description={description} />
       <Panel title="AirWise account" icon={ShieldCheck}>
         {configured && account.status === "loading" && <p role="status">Checking your account…</p>}
@@ -96,9 +98,9 @@ export function AccountForm({ screen, configured, invalidLink }: { screen: AuthS
             <ActionLink href="/auth/sign-up">Create an account</ActionLink>
             <ActionLink href="/auth/forgot-password">Forgot your password?</ActionLink>
           </>}
-          <ActionLink href="/dashboard">{account.status === "signed-in" ? "Return to dashboard" : "Continue as guest"}</ActionLink>
+          <ActionLink href="/dashboard" primary={!configured}>{account.status === "signed-in" ? "Return to dashboard" : "Continue as guest"}</ActionLink>
         </div>
       </Panel>
-    </div>
+    </div><aside className="account-atmosphere"><AtmosphericFlow /><div><h2>Outdoor air, daily plans and choices at home</h2><p>Read the regional model, work around your routine, and explore the evidence behind each choice.</p></div></aside></div></InteractionMotion>
   );
 }

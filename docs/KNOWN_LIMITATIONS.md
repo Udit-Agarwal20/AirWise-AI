@@ -8,4 +8,4 @@
 - Impact values are hypothetical allocations from historical 2015 source factors and the separate outdoor proxy. Unsupported modes have no numerical estimate.
 - Public Assistant runs locally. Private Gemini availability has been tested with a mocked provider transport. Live Gemini verification awaits an authorized key and eligible private adult developer environment.
 
-The initial hosted scope is guest-only. Confirm hosted provider terms, evaluator access and physical-device mobile behavior through the [release verification matrix](PRODUCTION_VERIFICATION.md). Competition eligibility is separate from application functionality.
+The initial hosted scope is guest-only. Confirm hosted provider terms, evaluator access and physical-device mobile behavior through the [deployment verification guide](DEPLOYMENT_GUIDE.md#3-verify-and-promote). Competition eligibility is separate from application functionality.

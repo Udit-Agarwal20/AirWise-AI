@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 const screenshotDirectory = "artifacts/phase-2";
 const widths = [320, 390, 768, 1024, 1440];
 const routeTitles = {
-  "/": "Make sense of the air around you.",
+  "/": "The air changes. Your day can adapt.",
   "/onboarding": "Set up your workspace",
   "/dashboard": "Air quality and daily choices",
   "/plan": "Daily plan",
@@ -242,7 +242,7 @@ test("supports keyboard city selection, mobile onboarding and the five mobile ta
 
 test("keeps guest navigation available and does not overwrite damaged storage", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore as a guest" }).click();
+  await page.getByRole("link", { name: "Explore your air" }).click();
   await expect(page.getByRole("heading", { name: "Air quality and daily choices" })).toBeVisible();
   await page.evaluate((key) => localStorage.setItem(key, "{broken"), profileStorageKey);
   await page.reload();

@@ -22,6 +22,6 @@ The owner described a personal educational demo with no ads, subscriptions, comm
 
 ## 3. Verify and promote
 
-Follow [production verification](PRODUCTION_VERIFICATION.md) on the preview. Capture the revision, build result and security headers. Test from an unauthenticated reviewer browser and record protection settings. Obtain separate production approval after verification. Promote the verified deployment or deploy exactly the same approved revision with the same effective guest configuration. Repeat essential smoke checks and record the resulting public URL. [Vercel promote](https://vercel.com/docs/cli/promote)
+Follow [production verification](#3-verify-and-promote) on the preview. Capture the revision, build result and security headers. Test from an unauthenticated reviewer browser and record protection settings. Obtain separate production approval after verification. Promote the verified deployment or deploy exactly the same approved revision with the same effective guest configuration. Repeat essential smoke checks and record the resulting public URL. [Vercel promote](https://vercel.com/docs/cli/promote)
 
 Process-local cache, per-city request deduplication and endpoint rate budgets are instance-specific, so they are not global serverless limits. Keep optional integrations disabled in the first release. See the [release and rollback procedure](RELEASE_ROLLBACK.md) and [known limitations](KNOWN_LIMITATIONS.md).

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Wind } from "lucide-react";
 import { EmptyState, Panel } from "@/components/page-elements";
 import { localTime } from "@/lib/air-quality/freshness";
@@ -28,12 +28,14 @@ function trace(points: ForecastPoint[], particle: Particle, start: number, end: 
 }
 
 export function ForecastChart({ context, loading = false }: { context?: EnvironmentalContext; loading?: boolean }) {
+  const inspectorId = useId();
   const pointList = context?.forecast.points ?? [];
   const [selectedParticle, setParticle] = useState<Particle>();
   const pm25Available = pointList.some((point) => point.pollutants.pm2_5.value !== null);
   const hasForecast = pm25Available || pointList.some((point) => point.pollutants.pm10.value !== null);
   const particle = selectedParticle ?? (pm25Available ? "pm2_5" : "pm10");
   const [extended, setExtended] = useState(false);
+  const [inspection, inspect] = useState(0);
   const start = context ? Date.parse(context.assessedAt) : 0;
   const firstDayEnd = start + 24 * 3600_000;
   const lastPoint = pointList.at(-1);
@@ -41,6 +43,12 @@ export function ForecastChart({ context, loading = false }: { context?: Environm
     (point.pollutants.pm2_5.value !== null || point.pollutants.pm10.value !== null));
   const end = extended && extendedAvailable && lastPoint ? Date.parse(lastPoint.validAt) : firstDayEnd;
   const points = pointList.filter((item) => Date.parse(item.validAt) <= end);
+  const inspectedIndex = Math.min(inspection, Math.max(0, points.length - 1));
+  const inspected = points[inspectedIndex];
+  const concentration = inspected?.pollutants[particle].value ?? null;
+  const inspectionText = inspected && context
+    ? `${localTime(inspected.validAt, context.location.timeZone, true)} · ${concentration === null ? "Unavailable" : `${concentration} μg/m³`}`
+    : "";
   const values = points.flatMap((item) => {
     const value = item.pollutants[particle].value;
     return value === null ? [] : [value];
@@ -73,9 +81,18 @@ export function ForecastChart({ context, loading = false }: { context?: Environm
               <figcaption>{pollutantLabels[particle]} concentration <span>μg/m³</span></figcaption>
               <div className="forecast-plot">
                 <div className="forecast-scale" aria-hidden="true">{[4, 3, 2, 1, 0].map((value) => <span key={value}>{value * tick}</span>)}</div>
-                <svg className="forecast-svg" viewBox={`0 0 ${viewWidth} ${viewHeight}`} preserveAspectRatio="none" aria-hidden="true">
+                <svg className="forecast-svg" onPointerDown={(event) => {
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  if (!bounds.width || !points.length) return;
+                  const requested = start + (event.clientX - bounds.left) / bounds.width * (end - start);
+                  const nearest = points.reduce((best, point, index) => Math.abs(Date.parse(point.validAt) - requested)
+                    < Math.abs(Date.parse(points[best].validAt) - requested) ? index : best, 0);
+                  inspect(nearest);
+                }} viewBox={`0 0 ${viewWidth} ${viewHeight}`} preserveAspectRatio="none" aria-hidden="true">
                   {[0, 45, 90, 135, 180].map((y) => <line key={y} x1="0" x2={viewWidth} y1={y} y2={y} className="forecast-grid-line" />)}
                   <line x1="1" x2="1" y1="0" y2={viewHeight} className="forecast-now-line" />
+                  {inspected && <line x1={((Date.parse(inspected.validAt)-start)/(end-start))*viewWidth}
+                    x2={((Date.parse(inspected.validAt)-start)/(end-start))*viewWidth} y1="0" y2={viewHeight} className="forecast-crosshair" />}
                   <path d={plot.map(({ command }) => command).join(" ")} className="forecast-trace" />
                   {plot.map(({ x, y }) => <circle key={x} cx={x} cy={y} r="2.05" className="forecast-dot" />)}
                 </svg>
@@ -85,6 +102,11 @@ export function ForecastChart({ context, loading = false }: { context?: Environm
                 <span>{localTime(new Date((start + end) / 2).toISOString(), context.location.timeZone, true)}</span>
                 <span>{localTime(new Date(end).toISOString(), context.location.timeZone, true)}</span>
               </div>
+              {inspected && <div className="forecast-inspection">
+                <label htmlFor={inspectorId}>Inspect forecast time</label><output htmlFor={inspectorId}>{inspectionText}</output>
+                <input id={inspectorId} type="range" min={0} max={Math.max(0, points.length-1)} value={inspectedIndex} aria-valuetext={inspectionText}
+                  onChange={(event) => inspect(event.currentTarget.valueAsNumber)} />
+              </div>}
               <p className="forecast-note">City local time · Hourly model output · Gaps are missing values</p>
             </figure>
           )}

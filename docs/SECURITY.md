@@ -9,4 +9,6 @@
 - Phase 3 collects the Auth email and credential through Supabase. Profile fields retain the existing non-sensitive model. There are no tracking components or precise-location inputs. Production hosting must preserve HTTPS, trusted Host handling, Supabase Auth rate limits and no-store responses. Avoid request-body logging at the application, CDN and reverse proxy.
 - Profile data deletion cascades to routines. Identity deletion and unfinished-draft recovery are deferred. Guest LocalStorage cannot provide an atomic compare-and-set.
 
-The actual validation level and environment constraints are recorded in the [Phase 3 report](PHASE_3_REPORT.md). [Supabase RLS guidance](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Testing RLS](https://supabase.com/docs/guides/database/postgres/testing-row-level-security)
+[Supabase RLS guidance](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Testing RLS](https://supabase.com/docs/guides/database/postgres/testing-row-level-security)
+
+Environmental requests use a fixed HTTPS origin, bounded payloads and timeouts. Process-local request limits and cache are per instance. The private Gemini path requires loopback and a token, accepts only approved synthetic context and validates output. Browser headers deny framing and limit referrers and unnecessary device permissions. The current CSP is partial. [Gemini integration](GEMINI_INTEGRATION.md) · [Provider ownership and attribution](DATA_PROVIDERS.md)

@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, ClipboardCheck, House, MapPin, Route, UserRound, Wind } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/page-elements";
+import { AtmosphericFlow } from "@/components/design-system/atmospheric-flow";
+import { StepEntry } from "@/components/design-system/motion";
 import { Card } from "@/components/ui/card";
 import { draftTransport, locationSchema, transportationSchema, validateDraft } from "@/lib/profile/model";
 import { storageMessages } from "@/lib/profile/service";
@@ -119,6 +121,7 @@ export function Onboarding() {
       <PageHeader title="Set up your workspace" description="Add a city and share as much of your routine as you’d like." />
       <div className="onboarding-layout">
         <aside className="onboarding-rail" aria-label="Setup progress">
+          <AtmosphericFlow />
           <div className="rail-title"><Wind size={19} aria-hidden="true" /><strong>{account.status === "signed-in" ? "Account profile" : "Guest profile"}</strong></div>
           <ol className="setup-steps">
             {steps.map(({ label, icon: StepIcon }, index) => (
@@ -148,7 +151,7 @@ export function Onboarding() {
           {(state.status === "ready" || dirty) && (
             <>
               <form className="profile-stack" aria-label={`${label} step`} noValidate onSubmit={(event) => { event.preventDefault(); void advance(); }}>
-                <div ref={content} className="step-content">
+                <div ref={content} className="step-content"><StepEntry key={step}>
                   {step === 0 && <CityFields draft={draft} update={update} errors={errors} />}
                   {step === 1 && <LifestyleFields value={draft.lifestyle} onChange={(lifestyle) => update({ lifestyle })} />}
                   {step === 2 && <RoutineEditor value={draft.routine} onChange={(routine) => update({ routine })}
@@ -163,7 +166,7 @@ export function Onboarding() {
                       <LocalStorageNote />
                     </div>
                   )}
-                </div>
+                </StepEntry></div>
                 {notice && <p role="alert" className="profile-notice profile-error">{notice}</p>}
                 <div className="step-actions">
                   {step > 0 && <button className="outline-button" type="button" disabled={working} onClick={() => {

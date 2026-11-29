@@ -153,6 +153,23 @@ function Checklist() {
   </Panel>;
 }
 
+function HouseholdSchematic() {
+  return <section className="household-plan" aria-labelledby="household-plan-heading">
+    <svg viewBox="0 0 270 205" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M27 95 117 27l94 68v92H27zM27 96h184M114 97v90M115 139h96M51 121h31m-30 14h30m-30 14h30M174 106v25m10-25v25m10-25v25" />
+      <path d="M46 166h52m35-10h38v20h-38zM188 148v31m8-28 8 8-8 8M53 73c10-7 22-7 33 0m-25-10c7-5 14-6 21-2" />
+      <circle cx="117" cy="66" r="11" strokeDasharray="3 3" />
+    </svg>
+    <h2 id="household-plan-heading">Household air pathways</h2>
+    <p>Illustrative layout. Your assessment uses only the conditions and equipment you report.</p>
+    <nav aria-label="Household guidance areas">
+      <a href="#household-assessment">Cooking and other sources</a>
+      <a href="#household-outdoor">Ventilation</a>
+      <a href="#household-actions">Filtration and actions</a>
+    </nav>
+  </section>;
+}
+
 export function IndoorWorkspace() {
   const { profile, city } = useProfile();
   const { indoor } = useIntelligence();
@@ -161,16 +178,17 @@ export function IndoorWorkspace() {
     <SafetyBoundary />
     {!indoor.emergency && <>
       <div className="intel-columns">
+        <HouseholdSchematic />
         <Panel title="Saved household context" icon={House} description={city?.name}>
           <ProfileStatus />
           {profile ? <DetailList items={householdDetails(profile).filter(({ label }) =>
             !["Preferred effort", "Ability to change activities"].includes(label))} /> : <p>Save a profile to bring your household preferences here.</p>}
           <ActionLink href={profile ? "/settings#household" : "/onboarding"}>{profile ? "Edit household preferences" : "Set up a household profile"}</ActionLink>
         </Panel>
-        <OutdoorContext />
+        <div className="household-outdoor" id="household-outdoor"><OutdoorContext /></div>
       </div>
-      <HouseholdAssessment />
-      <Panel title="Priority actions" icon={CookingPot} description="Start with the sources you identified and the equipment you already have.">
+      <section id="household-assessment"><HouseholdAssessment /></section>
+      <section id="household-actions"><Panel title="Priority actions" icon={CookingPot} description="Start with the sources you identified and the equipment you already have.">
         <div className="intel-cards">{recommendations.slice(0, 4).map(({ id, applicability }) =>
           <IndoorAction key={id} id={id} conditional={applicability === "conditional"} />)}</div>
         {recommendations.length > 4 && <details className="intel-library">
@@ -184,7 +202,7 @@ export function IndoorWorkspace() {
           <p>Mechanical filters capture particles that pass through them. Room size and particle CADR help compare options. Particle filtration does not establish gas removal or measure indoor conditions.</p>
           <EvidenceLinks ids={["indoor", "filters"]} />
         </details>
-      </Panel>
+      </Panel></section>
       <Checklist />
     </>}
   </div>;
