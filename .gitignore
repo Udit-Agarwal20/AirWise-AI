@@ -8,15 +8,7 @@
 .DS_Store
 /test-results/
 /playwright-report/
-/artifacts/phase-2/*.png
 !.env.example
-/artifacts/phase-3/*.png
-/artifacts/phase-4/*.png
-/artifacts/phase-5/*.png
-/artifacts/phase-6/*.png
-/artifacts/phase-7/*.png
-/artifacts/phase-8/*.png
-/artifacts/phase-9/
 /.vercel/
 /playwright/.auth/
 *.sqlite
@@ -26,7 +18,6 @@
 *.db-wal
 
 # Local deployment, tooling and release captures
-/artifacts/phase-10/
 /.vercel-cache/
 /.agents/
 /.codex/
@@ -36,3 +27,33 @@
 *.pem
 *.p12
 *.key
+
+# Local research, development records and submission materials
+/artifacts/
+/submission/
+/docs/screenshots/
+/docs/PHASE_*_REPORT.md
+/docs/ACCESSIBILITY_REVIEW.md
+/docs/AUDIT_REPORT.md
+/docs/BUG_FIX_LOG.md
+/docs/DEMO_SCRIPT.md
+/docs/FRONTEND_PERFORMANCE.md
+/docs/FRONTEND_REDESIGN.md
+/docs/FRONTEND_REDESIGN_REPORT.md
+/docs/IMPLEMENTATION_PLAN.md
+/docs/IMPLEMENTATION_STATUS.md
+/docs/PERFORMANCE_REVIEW.md
+/docs/PRODUCTION_VERIFICATION.md
+/docs/RELEASE_CHECKLIST.md
+/docs/SECURITY_REVIEW.md
+/AirWise AI Application Flow.md
+/AirWise AI PRD.md
+/AirWise AI System Architecture.md
+/.playwright-cli/
+/.cache/
+/.vscode/
+/.idea/
+*.log
+*.sql.gz
+*.dump
+*.swp

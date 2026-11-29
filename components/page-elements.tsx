@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
+import { PageEntry } from "@/components/design-system/motion";
 import { Card } from "@/components/ui/card";
 
 export function PageHeader({ title, description }: {
@@ -8,10 +9,10 @@ export function PageHeader({ title, description }: {
   description: string;
 }) {
   return (
-    <header className="page-header">
+    <PageEntry>
       <h1>{title}</h1>
       <p className="page-description">{description}</p>
-    </header>
+    </PageEntry>
   );
 }
 

@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 
 test("exercises the real SDK adapter across a mocked provider transport without public access", async ({ page, request, baseURL }) => {
   const demo = { mode: "demo", topic: "pollutant" };
-  const token = "a".repeat(64);
+  const token = process.env.AIRWISE_TEST_GEMINI_TOKEN;
+  if (!token) throw new Error("Use the isolated mocked Gemini configuration.");
   const origin = baseURL!;
   const denied = await request.post("/api/assistant", { headers: { origin }, data: demo });
   expect(denied.status()).toBe(403);

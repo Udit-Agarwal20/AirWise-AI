@@ -73,6 +73,13 @@ test("sample demo runs the real workflow and leaves the personal workspace intac
   await page.getByLabel("Journey type").selectOption("return");
   await page.getByRole("button", { name: "Calculate emissions" }).click();
   await expect(page.locator(".impact-headline")).toContainText("10.88 kg CO₂");
+  const replacement = page.getByRole("slider", { name: "Adjust replacement share" });
+  await replacement.focus();
+  await replacement.press("Home");
+  await expect(page.getByLabel("Journeys replaced (%)")).toHaveValue("0");
+  await replacement.press("End");
+  await expect(page.getByLabel("Journeys replaced (%)")).toHaveValue("100");
+  await expect(page.locator(".impact-headline")).toContainText("10.88 kg CO₂");
   await shot(page, "07-fixture-demo-impact");
   await page.getByText("Methodology, assumptions and sources").click();
   await expect(page.getByRole("link", { name: /Original report/ }).first()).toBeVisible();

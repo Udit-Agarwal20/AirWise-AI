@@ -85,7 +85,7 @@ function Timeline({ plan, updateAllowed }: { plan: DailyPlan; updateAllowed: boo
       return <li key={item.occurrenceId}>
         <div className="plan-time"><time dateTime={original.start}>{original.start}</time>
           {item.startDate !== plan.localDate && <small>Previous day</small>}</div>
-        <article className="plan-activity">
+        <article className="plan-activity" data-schedule={item.original.schedule}>
           <header><h3>{original.label}</h3><Status>{scheduleOptions[original.schedule]}</Status></header>
           <p>{original.duration} min · {settingOptions[original.setting]} · {categoryOptions[original.category]}
             {item.phase === "elapsed" ? " · Elapsed" : item.phase === "in-progress" ? " · In progress" : ""}</p>
@@ -166,8 +166,10 @@ export function DailyPlanner() {
       </> : <ActionLink href="/onboarding" primary>Start profile setup</ActionLink>}
       <PlanFeedback />
     </Panel>
-    {environment && (air.state.status === "loading" ? <p role="status">Checking air-quality context…</p>
-      : <EnvironmentPanel environment={environment} displayZone={city!.timeZone} />)}
+    <aside className="planner-context" aria-label="Planning context" hidden={!environment}>
+      {environment && (air.state.status === "loading" ? <p role="status">Checking air-quality context…</p>
+        : <EnvironmentPanel environment={environment} displayZone={city!.timeZone} />)}
+    </aside>
     {profile && !profile.routine.length && <Panel title="Start with your routine" icon={CalendarDays}>
       <p>Add a fixed commitment or a flexible activity to build a timeline. For general outdoor decisions, start with nearby observations and advisories.</p>
       <ActionLink href="/settings#routine">Add routine activities</ActionLink>

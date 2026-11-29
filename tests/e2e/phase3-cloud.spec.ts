@@ -18,7 +18,7 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
-const password = "AirWise-local-test-2026";
+const password = `Test-${randomUUID()}`;
 const mailpit = process.env.AIRWISE_TEST_MAILPIT_URL || "http://127.0.0.1:54324";
 async function capture(page: Page, name: string, fullPage = true) {
   if (process.env.AIRWISE_PHASE3_SCREENSHOTS !== "1") return;

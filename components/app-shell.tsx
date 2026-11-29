@@ -7,6 +7,8 @@ import {
   CalendarDays, ChartNoAxesColumnIncreasing, House, LayoutDashboard, MapPin,
   MessageCircle, Route, UserRound,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/design-system/theme";
+import { DockIndicator } from "@/components/design-system/motion";
 import { DemoBanner } from "@/components/profile/demo-controls";
 import { Brand } from "@/components/brand";
 import { useAirLocation } from "@/components/dashboard/air-location";
@@ -32,10 +34,11 @@ function NavLink({ destination, active, mobile }: {
   const { href, label, icon: Icon } = destination;
   const { guardNavigation } = useProfile();
   return (
-    <Link href={href} className="nav-link" aria-current={active ? "page" : undefined}
+    <Link href={href} className="nav-link" aria-label={mobile ? destination.mobile : label} aria-current={active ? "page" : undefined}
       onNavigate={(event) => { if (!active && !guardNavigation()) event.preventDefault(); }}>
-      <Icon aria-hidden="true" size={19} />
-      <span>{mobile ? destination.mobile : label}</span>
+      {active && <DockIndicator mobile={mobile} />}
+      <Icon aria-hidden="true" size={20} />
+      <span className="dock-label" aria-hidden="true">{mobile ? destination.mobile : label}</span>
     </Link>
   );
 }
@@ -52,7 +55,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside className="sidebar">
         <Brand />
         <nav className="sidebar-nav" aria-label="Primary">
-          <p className="eyebrow nav-heading">Workspace</p>
           {destinations.map((destination) => (
             <NavLink key={destination.href} destination={destination} active={pathname === destination.href} />
           ))}
@@ -69,7 +71,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="mobile-brand"><Brand /></div>
             <span className="current-page">{current?.label ?? "Workspace"}</span>
             <div className="topbar-controls">
+              <span className="workspace-mode">{demo ? "Sample demo" : account.status === "signed-in" ? "Account workspace" : profile ? "Local profile" : "Guest workspace"}</span>
               <span className="location-label"><MapPin size={15} aria-hidden="true" />{city?.name ?? (state.status === "loading" ? "Loading location…" : "No city selected")}</span>
+              <ThemeToggle />
+              <Link className="mobile-assistant" href="/alternatives" aria-label="Sustainable choices"
+                aria-current={pathname === "/alternatives" ? "page" : undefined}
+                onNavigate={(event) => { if (pathname !== "/alternatives" && !guardNavigation()) event.preventDefault(); }}>
+                <Route size={18} aria-hidden="true" />
+              </Link>
               <Link className="mobile-assistant" href="/assistant" aria-label="Assistant"
                 aria-current={pathname === "/assistant" ? "page" : undefined}
                 onNavigate={(event) => { if (pathname !== "/assistant" && !guardNavigation()) event.preventDefault(); }}>

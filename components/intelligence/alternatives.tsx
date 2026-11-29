@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, BusFront, Route } from "lucide-react";
+import { ArrowLeftRight, Bike, BusFront, CarFront, Footprints, House, Route, UsersRound } from "lucide-react";
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ActionLink, DetailList, Panel, Status } from "@/components/page-elements";
@@ -57,7 +57,10 @@ export function AlternativesWorkspace() {
   const badOccupancy = parsedOccupancy !== null && (!Number.isInteger(parsedOccupancy) || parsedOccupancy < 1 || parsedOccupancy > 99);
   const baseline = entry?.group === "commute" || entry?.group === "vehicle"
     ? (profile?.transport.mode ? modeOptions[profile.transport.mode] : "Usual travel") : groups[entry?.group ?? group];
-  return <div className="intel-stack">
+  const alternativeIcons = { transit: BusFront, carpool: UsersRound, active: Bike, walk: Footprints, remote: House };
+  const AlternativeIcon = comparison ? alternativeIcons[comparison.id as keyof typeof alternativeIcons] ?? Route : Route;
+  const BaselineIcon = profile?.transport.mode === "car" ? CarFront : Route;
+  return <div className="intel-stack mobility-workspace">
     <Panel title="Your usual trip" icon={Route}>
       <ProfileStatus />
       {profile ? <>
@@ -98,6 +101,10 @@ export function AlternativesWorkspace() {
           </label>
         </div>
         {comparison && entry ? <article className="intel-comparison">
+          <div className="transport-figure" aria-hidden="true">
+            <span><BaselineIcon size={28} />Usual choice</span><ArrowLeftRight size={18} />
+            <span><AlternativeIcon size={28} />Alternative</span>
+          </div>
           <div className="intel-inline">
             <h3 id={tableTitle}>{entry.title}</h3>
             <Status>{comparison.feasibility === "reported" ? "You reported availability" : "Conditional option"}</Status>
